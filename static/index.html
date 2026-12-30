@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CIN & LLPIN Validator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>CIN & LLPIN Validator</h1>
+            <p>Validate Corporate Identification Numbers and LLP Identification Numbers</p>
+        </header>
+
+        <main>
+
+            <section class="input-section">
+
+                <h2>Enter Identifiers</h2>
+
+                <textarea
+                    id="identifiers"
+                    placeholder="Enter CIN or LLPIN identifiers (one per line)..."
+                ></textarea>
+
+                <div class="buttons">
+                    <button id="validateBtn">Validate</button>
+                    <button id="downloadBtn">Download CSV</button>
+                    <button id="clearBtn">Clear</button>
+                </div>
+
+            </section>
+
+            <section class="results-section">
+
+                <h2>Validation Results</h2>
+                <div class="dashboard">
+
+    <div class="card">
+        <h3>Total Identifiers</h3>
+        <p id="totalCount">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Valid</h3>
+        <p id="validCount">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Invalid</h3>
+        <p id="invalidCount">0</p>
+    </div>
+
+</div>
+
+                <div id="summary"></div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Identifier</th>
+                                <th>Type</th>
+                                <th>Status</th>
+                                <th>Message</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="resultsBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+    <p>CIN & LLPIN Validator | Format Validation Tool</p>
+    <p class="disclaimer">
+        Disclaimer: This tool checks identifier formats only.
+        It does not verify company or LLP registration against MCA records.
+    </p>
+</footer>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+
+</body>
+
+</html>
