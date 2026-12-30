@@ -39,27 +39,35 @@ validateBtn.addEventListener("click", async () => {
 
         data.results.forEach(item => {
 
-            const row = document.createElement("tr");
+    const row = document.createElement("tr");
 
-            [
-                item.identifier,
-                item.type,
-                item.status,
-                item.message
-            ].forEach(value => {
+    const details = item.details || {};
 
-                const cell = document.createElement("td");
-                cell.textContent = value;
-                row.appendChild(cell);
+    const values = [
+        item.identifier,
+        item.type,
+        item.status,
+        details.listing_status || "-",
+        details.state_name || "-",
+        details.incorporation_year || "-",
+        details.company_type || "-",
+        item.message
+    ];
 
-            });
+    values.forEach(value => {
 
-            row.children[2].className =
-                item.status === "Valid" ? "valid" : "invalid";
+        const cell = document.createElement("td");
+        cell.textContent = value;
+        row.appendChild(cell);
 
-            resultsBody.appendChild(row);
+    });
 
-        });
+    row.children[2].className =
+        item.status === "Valid" ? "valid" : "invalid";
+
+    resultsBody.appendChild(row);
+
+});
 
         summary.textContent =
             `Total: ${data.total} | Valid: ${data.valid_count} | Invalid: ${data.invalid_count}`;
@@ -127,5 +135,9 @@ clearBtn.addEventListener("click", () => {
     input.value = "";
     resultsBody.replaceChildren();
     summary.textContent = "";
+
+    totalCount.textContent = "0";
+    validCount.textContent = "0";
+    invalidCount.textContent = "0";
 
 });

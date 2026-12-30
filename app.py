@@ -1,14 +1,14 @@
-from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse
+import csv
+import io
+
 from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse,StreamingResponse
 from pydantic import BaseModel
+
 from validator import validate_cin
 from cin_parser import extract_cin_details
 from llpin_validator import validate_llpin
-
-import csv
-import io
-from fastapi.responses import StreamingResponse
 
 app = FastAPI(
     title="CIN & LLPIN Validator",
@@ -22,10 +22,10 @@ def home():
     return FileResponse("static/index.html")
 
 class IdentifierRequest(BaseModel):
-        identifier: str
+    identifier: str
 
 class BulkIdentifierRequest(BaseModel):
-        identifiers: list[str]
+    identifiers: list[str]
 
 @app.post("/validate")
 def validate_identifier(request: IdentifierRequest):
@@ -141,48 +141,64 @@ def validate_bulk(request: BulkIdentifierRequest):
 def download_bulk_csv(request: BulkIdentifierRequest):
 
     output = io.StringIO()
-
     writer = csv.writer(output)
 
     writer.writerow([
         "Identifier",
         "Type",
         "Status",
+        "Listing Status",
+        "State",
+        "Incorporation Year",
+        "Company Type",
         "Message"
     ])
 
     for identifier in request.identifiers:
 
         identifier = identifier.strip().upper()
+
+        listing_status = ""
+        state = ""
+        incorporation_year = ""
+        company_type = ""
+
         if not identifier:
-            writer.writerow([
-                "",
-                "Unknown",
-                "Invalid",
-                "Identifier cannot be empty"
-            ])
-            continue
+            identifier_type = "Unknown"
+            is_valid = False
+            message = "Identifier cannot be empty"
 
-        if len(identifier) == 21:
+        elif len(identifier) == 21:
 
-            is_valid, message = validate_cin(identifier)
             identifier_type = "CIN"
+            is_valid, message = validate_cin(identifier)
+
+            if is_valid:
+                details = extract_cin_details(identifier)
+
+                listing_status = details["listing_status"]
+                state = details["state_name"]
+                incorporation_year = details["incorporation_year"]
+                company_type = details["company_type"]
 
         elif len(identifier) == 8:
 
-            is_valid, message = validate_llpin(identifier)
             identifier_type = "LLPIN"
+            is_valid, message = validate_llpin(identifier)
 
         else:
-
+            identifier_type = "Unknown"
             is_valid = False
             message = "Incorrect identifier length"
-            identifier_type = "Unknown"
 
         writer.writerow([
             identifier,
             identifier_type,
             "Valid" if is_valid else "Invalid",
+            listing_status,
+            state,
+            incorporation_year,
+            company_type,
             message
         ])
 

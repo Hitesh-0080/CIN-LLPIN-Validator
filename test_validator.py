@@ -1,7 +1,7 @@
 from validator import validate_cin
 
-cin = "X72900KA2020PTC134567"
+cin = ""
 
 result = validate_cin(cin)
 
-print("Valid CIN" if result[0] else "Invalid CIN")
+print("Valid CIN" if result[0] else result[1])
