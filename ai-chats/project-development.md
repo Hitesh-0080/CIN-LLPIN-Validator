@@ -75,7 +75,7 @@ AI assistance was used for guidance, debugging, code improvements, testing sugge
 
 The developer made the final decisions, implemented the changes, and tested the application.
 
-**Note:** This document is a development summary, not a verbatim transcript of the AI conversations. Full conversation records and shareable conversation links must be added separately.
+**Note:** This document provides a summary of the AI-assisted development process. The shareable AI conversation links are provided in Section 9 for reference.
 
 ## 9. AI Conversation References
 
