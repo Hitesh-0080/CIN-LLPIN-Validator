@@ -2,18 +2,17 @@
 
 ## FileSure AI Builder Intern – CIN & LLPIN Validator
 
-### Conversation 1: Project Development and Deployment
+### Conversation 1: Initial Project Development
+https://chatgpt.com/share/6b349562-050c-83e8-832a-89b424813a63
 
-[Open ChatGPT Conversation](https://chatgpt.com/share/6b3491e8-dbf4-83ee-9369-b46088ce2208)
+### Conversation 2: Backend Development
+https://chatgpt.com/share/6b3495a6-8ef4-83e8-aad2-d670f9c35516
 
-**Topics covered:**
-- CIN validation logic
-- LLPIN validation
-- Python and FastAPI backend
-- Frontend development
-- Bulk validation and CSV export
-- Testing and debugging
-- GitHub version control
-- Render deployment
+### Conversation 3: CIN and LLPIN Validation
+https://chatgpt.com/share/6b3495ec-1750-83ee-a051-65dd036e0cad
 
-**Note:** This is a shared conversation link. Ensure it opens without requiring the evaluator to sign in.
+### Conversation 4: Frontend Development and Testing
+https://chatgpt.com/share/6b34960a-c6e0-83ee-ac5f-4d3dd659a3f3
+
+### Conversation 5: Deployment and README
+https://chatgpt.com/share/6b349621-ed64-83e8-8063-89aafdefe4b9
